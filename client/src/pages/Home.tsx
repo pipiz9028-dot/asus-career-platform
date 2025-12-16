@@ -413,28 +413,32 @@ const TEAM_MEMBERS = [
     role_zh: 'Team Lead (組長)', role_en: 'Team Lead',
     desc_zh: '國企系4年級 (111212037)。負責統籌、影片與腳本製作、分析、參與拍攝。', 
     desc_en: 'IBS4 (111212037). Coordination, Video & Script, Analysis, Filming.', 
-    color: 'bg-orange-500' 
+    color: 'bg-orange-500',
+    avatar: '/images/kai.png'
   },
   { 
     name: '林雨柔 Olivia Lin', 
     role_zh: 'Web Designer (網頁設計)', role_en: 'Web Designer',
     desc_zh: '電機系4年級 (111323079)。負責網頁設計與製作、參與拍攝。', 
     desc_en: 'EE4 (111323079). Web Design & Dev, Filming.', 
-    color: 'bg-blue-500' 
+    color: 'bg-blue-500',
+    avatar: '/images/olivia.png'
   },
   { 
     name: '王怡婷 Tina Wang', 
     role_zh: 'Content Creator (內容製作)', role_en: 'Content Creator',
     desc_zh: '國企系3年級 (112212015)。負責影片與腳本製作、職務分析、參與拍攝。', 
     desc_en: 'IBS3 (112212015). Video & Script, Job Analysis, Filming.', 
-    color: 'bg-purple-500' 
+    color: 'bg-purple-500',
+    avatar: '/images/tina.png'
   },
   { 
     name: '張博凱 Sinclair Chang', 
     role_zh: 'Web Developer (網頁開發)', role_en: 'Web Developer',
     desc_zh: '財金系2年級 (113214066)。負責網頁設計與製作、參與拍攝。', 
     desc_en: 'FIN2 (113214066). Web Design & Dev, Filming.', 
-    color: 'bg-green-500' 
+    color: 'bg-green-500',
+    avatar: '/images/sinclair.png'
   }
 ];
 
@@ -941,7 +945,11 @@ export default function App() {
               <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-gray-500/10 to-transparent"></div>
               <div className="flex flex-col items-center justify-center h-full p-6 text-center z-10 relative">
                 <div className={`w-24 h-24 rounded-full mb-4 border-4 border-white/10 shadow-xl overflow-hidden bg-gradient-to-tr ${member.color} flex items-center justify-center text-3xl font-bold text-white`}>
-                  {member.name.charAt(0)}
+                  {(member as any).avatar ? (
+                    <img src={(member as any).avatar} alt={member.name} className="w-full h-full object-cover" />
+                  ) : (
+                    member.name.charAt(0)
+                  )}
                 </div>
                 <h3 className="text-xl font-bold">{member.name}</h3>
                 <p className={`text-sm font-semibold mb-2 ${accentText}`}>{isZh ? member.role_zh : member.role_en}</p>
