@@ -278,6 +278,15 @@ const JOB_DATA = {
     skill_en: ['Excel (Pivot/VBA)', 'Cross-dept Comm', 'NPIMP Flow'],
     trait_zh: '抗壓性高 (9hr戰鬥)', trait_en: 'High Resilience',
     salary_zh: '月薪 30K-52K (2-3年升 PMM)', salary_en: '30K-52K/mo (PMM in 2-3yrs)',
+    chibi: (
+      <svg viewBox="0 0 100 100" className="w-32 h-32 animate-bounce">
+         <rect x="20" y="30" width="60" height="50" rx="5" fill="#FB923C" />
+         <path d="M 20 30 L 50 50 L 80 30" stroke="#7C2D12" strokeWidth="2" fill="none"/>
+         <rect x="30" y="20" width="40" height="10" fill="#FDBA74" />
+         <text x="35" y="65" fontSize="8" fill="white" fontWeight="bold">OTD{'>'}97%</text>
+         <circle cx="50" cy="55" r="5" fill="#FFF" />
+      </svg>
+    )
   },
   [ROLES.SA10023]: {
     code: 'SA10023',
@@ -293,6 +302,14 @@ const JOB_DATA = {
     skill_en: ['Excel (Adv Pivot)', 'Data Sensitivity', 'Power BI'],
     trait_zh: '對數字敏感、邏輯清晰', trait_en: 'Number Sensitive, Logical',
     salary_zh: '月薪 30K-52K (年終1-3個月)', salary_en: '30K-52K/mo (1-3mo Bonus)',
+    chibi: (
+      <svg viewBox="0 0 100 100" className="w-32 h-32 animate-pulse">
+         <rect x="25" y="25" width="50" height="50" fill="#60A5FA" rx="8" />
+         <path d="M 35 60 L 45 45 L 55 55 L 65 35" stroke="white" strokeWidth="3" fill="none" />
+         <circle cx="65" cy="35" r="3" fill="white" />
+         <text x="30" y="85" fontSize="8" fill="#1E3A8A" fontWeight="bold">Pivot</text>
+      </svg>
+    )
   },
   [ROLES.SA10125]: {
     code: 'SA10125',
@@ -308,6 +325,16 @@ const JOB_DATA = {
     skill_en: ['English Pitch', 'Market Research', 'SWOT'],
     trait_zh: '具備創意思維、獨立', trait_en: 'Creative, Independent',
     salary_zh: '月薪 30K起 (高績效獎金)', salary_en: '30K+ (High Bonus)',
+    chibi: (
+      <svg viewBox="0 0 100 100" className="w-32 h-32 animate-wiggle">
+         <rect x="20" y="30" width="60" height="40" rx="2" fill="#C084FC" />
+         <rect x="25" y="35" width="50" height="30" fill="#F3E8FF" />
+         <rect x="45" y="70" width="10" height="10" fill="#C084FC" />
+         <rect x="30" y="80" width="40" height="5" fill="#7E22CE" />
+         <circle cx="50" cy="50" r="5" fill="#7E22CE" />
+         <polygon points="50,20 55,30 45,30" fill="#FFD700" />
+      </svg>
+    )
   },
   [ROLES.AD11903]: {
     code: 'AD11903',
@@ -323,6 +350,13 @@ const JOB_DATA = {
     skill_en: ['Spec Writing', 'Flowchart', 'Agile/Scrum'],
     trait_zh: '用戶導向 (User-Centric)', trait_en: 'User-Centric',
     salary_zh: '月薪 40K起 (面議)', salary_en: '40K+ (Negotiable)',
+    chibi: (
+      <svg viewBox="0 0 100 100" className="w-32 h-32 animate-spin-slow">
+         <circle cx="50" cy="50" r="35" stroke="#10B981" strokeWidth="4" fill="none" strokeDasharray="15, 5" />
+         <rect x="35" y="35" width="30" height="30" rx="5" fill="#D1FAE5" />
+         <path d="M 40 50 L 50 60 L 65 40" stroke="#047857" strokeWidth="3" fill="none" />
+      </svg>
+    )
   }
 };
 
@@ -405,7 +439,7 @@ const TEAM_MEMBERS = [
 ];
 
 const callGeminiCoach = async (question: string, userAnswer: string, isCorrect: boolean) => {
-  const apiKey = ""; // Provided at runtime
+  const apiKey = "";
   const prompt = `
     你是一位專業的科技業面試教練，正在指導一位應徵華碩產品經理 (PM) 的新鮮人。
     
@@ -440,441 +474,20 @@ const callGeminiCoach = async (question: string, userAnswer: string, isCorrect: 
   }
 };
 
-// Page Components
-const Page1_Landing = ({ darkMode, t, isZh, userName, setUserName, nextPage }: any) => {
-  const [localName, setLocalName] = useState(userName);
-  const primaryBtn = `px-6 py-2 rounded-full font-bold transition-all duration-300 transform hover:scale-105 ${darkMode ? 'bg-gradient-to-r from-cyan-500 to-blue-500 text-white hover:shadow-cyan-500/50 shadow-lg' : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:shadow-blue-500/30 shadow-lg'}`;
-
-  return (
-    <div className="flex flex-col items-center justify-center min-h-[80vh] text-center p-6 relative overflow-hidden">
-      <div className={`absolute top-20 left-10 w-64 h-64 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse ${darkMode ? 'bg-purple-500' : 'bg-blue-300'}`}></div>
-      <div className={`absolute top-40 right-10 w-64 h-64 rounded-full mix-blend-multiply filter blur-3xl opacity-20 ${darkMode ? 'bg-cyan-500' : 'bg-pink-300'}`}></div>
-
-      <h1 className="text-6xl md:text-8xl font-black mb-4 tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600">
-        ASUS Portal
-      </h1>
-      <p className={`text-xl md:text-2xl mb-12 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-        {t.p1.subtitle}
-      </p>
-
-      <div className="w-full max-w-md space-y-6 z-10">
-        <div className="relative group">
-          <input 
-            type="text" 
-            value={localName}
-            onChange={(e) => setLocalName(e.target.value)}
-            placeholder={t.p1.placeholder}
-            className={`w-full p-4 text-center text-lg rounded-2xl outline-none transition-all duration-300 border-2 ${darkMode ? 'bg-slate-800/50 border-slate-700 focus:border-cyan-400 text-white placeholder-slate-500' : 'bg-white border-gray-200 focus:border-blue-500 text-gray-800'}`}
-          />
-        </div>
-        
-        <button 
-          onClick={() => {
-            if (localName.trim()) {
-              setUserName(localName);
-              nextPage();
-            } else {
-              alert(isZh ? "請輸入姓名" : "Please enter your name");
-            }
-          }}
-          className={`${primaryBtn} w-full text-lg flex items-center justify-center gap-2`}
-        >
-          {t.p1.btn} <ArrowRight size={20} />
-        </button>
-      </div>
-    </div>
-  );
-};
-
-const Page2_About = ({ darkMode, t, isZh, cardClass }: any) => {
-  const [player, setPlayer] = useState(null);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [apiLoaded, setApiLoaded] = useState(false);
-  const transcriptRef = useRef(null);
-  const videoId = "6Kf0C5FjTOk"; 
-
-  useEffect(() => {
-    if (document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
-      if ((window as any).YT && (window as any).YT.Player) {
-        setApiLoaded(true);
-      } else {
-        (window as any).onYouTubeIframeAPIReady = () => setApiLoaded(true);
-      }
-      return;
-    }
-
-    const tag = document.createElement('script');
-    tag.src = "https://www.youtube.com/iframe_api";
-    const firstScriptTag = document.getElementsByTagName('script')[0];
-    firstScriptTag.parentNode?.insertBefore(tag, firstScriptTag);
-    
-    (window as any).onYouTubeIframeAPIReady = () => {
-      setApiLoaded(true);
-    };
-  }, []);
-
-  useEffect(() => {
-    const container = document.getElementById('youtube-player');
-    if (apiLoaded && !player && container) {
-      try {
-        const newPlayer = new (window as any).YT.Player('youtube-player', {
-          height: '100%',
-          width: '100%',
-          videoId: videoId,
-          playerVars: {
-            'playsinline': 1,
-            'controls': 1
-          }
-        });
-        setPlayer(newPlayer);
-      } catch (error) {
-        console.error("Error initializing YouTube player:", error);
-      }
-    }
-  }, [apiLoaded, player]);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (player && (player as any).getCurrentTime && typeof (player as any).getCurrentTime === 'function') {
-        try {
-          setCurrentTime((player as any).getCurrentTime());
-        } catch (error) {
-          console.error("Error getting current time:", error);
-        }
-      }
-    }, 500);
-    return () => clearInterval(interval);
-  }, [player]);
-
-  const handleTranscriptClick = (startTime: number) => {
-    if (player && typeof (player as any).seekTo === 'function') {
-      (player as any).seekTo(startTime);
-    }
-  };
-
-  return (
-    <div className="space-y-8">
-      <div className="text-center mb-8">
-        <h2 className="text-4xl font-bold mb-2">{t.p2.title}</h2>
-        <p className={`text-lg ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>{t.p2.video_title}</p>
-      </div>
-
-      <div className={`${cardClass} rounded-2xl overflow-hidden`}>
-        <div id="youtube-player" className="w-full aspect-video"></div>
-      </div>
-
-      <div className={`${cardClass} rounded-2xl p-6`}>
-        <h3 className="text-xl font-bold mb-4">{t.p2.transcript_title}</h3>
-        <p className={`text-sm mb-4 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>{t.p2.transcript_desc}</p>
-        <div ref={transcriptRef} className="space-y-2 max-h-64 overflow-y-auto">
-          {TRANSCRIPT_DATA.map((item, idx) => (
-            <div
-              key={idx}
-              onClick={() => handleTranscriptClick(item.start)}
-              className={`p-3 rounded-lg cursor-pointer transition-all ${
-                currentTime >= item.start && currentTime < item.end
-                  ? darkMode ? 'bg-cyan-500/20 border-l-4 border-cyan-500' : 'bg-blue-500/10 border-l-4 border-blue-500'
-                  : darkMode ? 'hover:bg-slate-700/50' : 'hover:bg-gray-100'
-              }`}
-            >
-              <p className="font-bold text-sm">{item.speaker}</p>
-              <p className="text-sm">{isZh ? item.zh : item.en}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {[
-          { title: t.p2.f1, desc: t.p2.f1_desc, icon: <Award size={32} /> },
-          { title: t.p2.f2, desc: t.p2.f2_desc, icon: <TrendingUp size={32} /> },
-          { title: t.p2.f3, desc: t.p2.f3_desc, icon: <Target size={32} /> },
-        ].map((feature, idx) => (
-          <div key={idx} className={`${cardClass} rounded-2xl p-6 text-center`}>
-            <div className="flex justify-center mb-4 text-cyan-400">{feature.icon}</div>
-            <h4 className="font-bold mb-2">{feature.title}</h4>
-            <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>{feature.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-const Page2_5_Terms = ({ darkMode, t, isZh, cardClass }: any) => {
-  const [flipped, setFlipped] = useState<{ [key: number]: boolean }>({});
-
-  return (
-    <div className="space-y-8">
-      <div className="text-center mb-8">
-        <h2 className="text-4xl font-bold mb-2">{t.pTerms.title}</h2>
-        <p className={`text-lg ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>{t.pTerms.subtitle}</p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {FLASHCARDS_DATA.map((card, idx) => (
-          <div
-            key={idx}
-            onClick={() => setFlipped({ ...flipped, [idx]: !flipped[idx] })}
-            className={`${cardClass} rounded-2xl p-8 h-48 flex items-center justify-center cursor-pointer transition-all transform hover:scale-105`}
-          >
-            <div className="text-center">
-              {!flipped[idx] ? (
-                <div>
-                  <p className="text-2xl font-bold mb-2">{card.term}</p>
-                  <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>{t.pTerms.hint}</p>
-                </div>
-              ) : (
-                <div>
-                  <p className="text-sm mb-4">{isZh ? card.def_zh : card.def_en}</p>
-                  <p className={`text-xs ${darkMode ? 'text-gray-500' : 'text-gray-500'}`}>{card.category}</p>
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-const Page3_Jobs = ({ darkMode, t, isZh, cardClass }: any) => {
-  const [selected1, setSelected1] = useState(ROLES.SA11425);
-  const [selected2, setSelected2] = useState(ROLES.SA10023);
-
-  const job1 = JOB_DATA[selected1 as keyof typeof JOB_DATA];
-  const job2 = JOB_DATA[selected2 as keyof typeof JOB_DATA];
-
-  return (
-    <div className="space-y-8">
-      <div className="text-center mb-8">
-        <h2 className="text-4xl font-bold mb-2">{t.p3.title}</h2>
-        <p className={`text-lg ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>{t.p3.subtitle}</p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label className="block font-bold mb-2">{t.p3.select_1}</label>
-          <select
-            value={selected1}
-            onChange={(e) => setSelected1(e.target.value)}
-            className={`w-full p-3 rounded-lg border-2 ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-gray-200'}`}
-          >
-            {Object.values(ROLES).map(role => (
-              <option key={role} value={role}>{JOB_DATA[role as keyof typeof JOB_DATA].title_zh}</option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label className="block font-bold mb-2">{t.p3.select_2}</label>
-          <select
-            value={selected2}
-            onChange={(e) => setSelected2(e.target.value)}
-            className={`w-full p-3 rounded-lg border-2 ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-gray-200'}`}
-          >
-            {Object.values(ROLES).map(role => (
-              <option key={role} value={role}>{JOB_DATA[role as keyof typeof JOB_DATA].title_zh}</option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {[job1, job2].map((job, idx) => (
-          <div key={idx} className={`${cardClass} rounded-2xl p-6`}>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="text-cyan-400">{job.icon}</div>
-              <div>
-                <h3 className="font-bold">{isZh ? job.title_zh : job.title_en}</h3>
-                <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>{isZh ? job.category_zh : job.category_en}</p>
-              </div>
-            </div>
-
-            <div className="space-y-4 text-sm">
-              <div>
-                <p className="font-bold">{t.p3.headers.code}</p>
-                <p>{job.code}</p>
-              </div>
-              <div>
-                <p className="font-bold">{t.p3.headers.focus}</p>
-                <p>{isZh ? job.focus_zh : job.focus_en}</p>
-              </div>
-              <div>
-                <p className="font-bold">{t.p3.headers.resp}</p>
-                <ul className="list-disc list-inside">{(isZh ? job.resp_zh : job.resp_en).map((r, i) => <li key={i}>{r}</li>)}</ul>
-              </div>
-              <div>
-                <p className="font-bold">{t.p3.headers.salary}</p>
-                <p>{isZh ? job.salary_zh : job.salary_en}</p>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-const Page4_Team = ({ darkMode, t, isZh, cardClass }: any) => {
-  return (
-    <div className="space-y-8">
-      <div className="text-center mb-8">
-        <h2 className="text-4xl font-bold mb-2">{t.p4.title}</h2>
-        <p className={`text-lg ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>{t.p4.subtitle}</p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {TEAM_MEMBERS.map((member, idx) => (
-          <div key={idx} className={`${cardClass} rounded-2xl p-6`}>
-            <div className={`w-16 h-16 rounded-full ${member.color} mb-4 flex items-center justify-center text-white font-bold text-2xl`}>
-              {member.name.charAt(0)}
-            </div>
-            <h3 className="font-bold text-lg mb-1">{member.name}</h3>
-            <p className="text-sm font-bold text-cyan-400 mb-2">{isZh ? member.role_zh : member.role_en}</p>
-            <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>{isZh ? member.desc_zh : member.desc_en}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-const Page5_Quiz = ({ darkMode, t, isZh, cardClass, quizStep, setQuizStep, quizScores, setQuizScores, quizResult, setQuizResult }: any) => {
-  if (quizResult) {
-    const topRole = Object.entries(quizScores).reduce((a, b) => quizScores[a[0] as keyof typeof quizScores] > quizScores[b[0] as keyof typeof quizScores] ? a : b)[0];
-    const topJob = JOB_DATA[topRole as keyof typeof JOB_DATA];
-
-    return (
-      <div className="space-y-8 text-center">
-        <h2 className="text-4xl font-bold">{t.p5.result_title}</h2>
-        <div className={`${cardClass} rounded-2xl p-8`}>
-          <p className="text-lg mb-4">{t.p5.result_desc}</p>
-          <h3 className="text-3xl font-bold mb-2">{isZh ? topJob.title_zh : topJob.title_en}</h3>
-          <p className={`text-lg mb-6 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>{isZh ? topJob.category_zh : topJob.category_en}</p>
-          <button
-            onClick={() => {
-              setQuizStep(0);
-              setQuizResult(null);
-              setQuizScores({ [ROLES.SA11425]: 0, [ROLES.SA10023]: 0, [ROLES.SA10125]: 0, [ROLES.AD11903]: 0 });
-            }}
-            className="px-6 py-2 rounded-full bg-cyan-500 text-white font-bold hover:bg-cyan-600"
-          >
-            {t.p5.restart}
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  const question = QUIZ_QUESTIONS[quizStep];
-
-  return (
-    <div className="space-y-8">
-      <div className="text-center mb-8">
-        <h2 className="text-4xl font-bold mb-2">{t.p5.title}</h2>
-        <p className={`text-lg ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>{t.p5.subtitle}</p>
-      </div>
-
-      <div className={`${cardClass} rounded-2xl p-8`}>
-        <p className="text-xl font-bold mb-6">{isZh ? question.q_zh : question.q_en}</p>
-        <div className="space-y-3">
-          {question.options.map((option, idx) => (
-            <button
-              key={idx}
-              onClick={() => {
-                setQuizScores({
-                  ...quizScores,
-                  [option.score]: quizScores[option.score as keyof typeof quizScores] + 1
-                });
-                if (quizStep < QUIZ_QUESTIONS.length - 1) {
-                  setQuizStep(quizStep + 1);
-                } else {
-                  setQuizResult(true);
-                }
-              }}
-              className={`w-full p-4 rounded-lg text-left transition-all ${darkMode ? 'bg-slate-800 hover:bg-slate-700' : 'bg-gray-100 hover:bg-gray-200'}`}
-            >
-              {isZh ? option.text_zh : option.text_en}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-const Page6_Join = ({ darkMode, t, isZh, cardClass }: any) => {
-  const [formData, setFormData] = useState({ name: '', email: '', msg: '' });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (formData.name && formData.email) {
-      setSubmitted(true);
-      setTimeout(() => setSubmitted(false), 3000);
-      setFormData({ name: '', email: '', msg: '' });
-    }
-  };
-
-  return (
-    <div className="space-y-8">
-      <div className="text-center mb-8">
-        <h2 className="text-4xl font-bold mb-2">{t.p6.title}</h2>
-      </div>
-
-      <div className={`${cardClass} rounded-2xl p-8`}>
-        <h3 className="text-2xl font-bold mb-4">{t.p6.form_title}</h3>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="text"
-            placeholder={t.p6.name}
-            value={formData.name}
-            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            className={`w-full p-3 rounded-lg border-2 ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-gray-200'}`}
-          />
-          <input
-            type="email"
-            placeholder={t.p6.email}
-            value={formData.email}
-            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            className={`w-full p-3 rounded-lg border-2 ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-gray-200'}`}
-          />
-          <textarea
-            placeholder={t.p6.msg}
-            value={formData.msg}
-            onChange={(e) => setFormData({ ...formData, msg: e.target.value })}
-            className={`w-full p-3 rounded-lg border-2 h-32 ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-gray-200'}`}
-          />
-          <button
-            type="submit"
-            className="w-full px-6 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold hover:shadow-lg"
-          >
-            {t.p6.submit}
-          </button>
-        </form>
-        {submitted && <p className="text-center text-green-500 mt-4">{t.p6.success}</p>}
-      </div>
-    </div>
-  );
-};
-
-export default function Home() {
+export default function App() {
   const [page, setPage] = useState(0);
   const [lang, setLang] = useState('zh');
   const [darkMode, setDarkMode] = useState(true);
   const [userName, setUserName] = useState('');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [showTermDecoder, setShowTermDecoder] = useState(false);
+  
   const [quizStep, setQuizStep] = useState(0);
   const [quizScores, setQuizScores] = useState({ [ROLES.SA11425]: 0, [ROLES.SA10023]: 0, [ROLES.SA10125]: 0, [ROLES.AD11903]: 0 });
-  const [quizResult, setQuizResult] = useState(null);
+  const [quizResult, setQuizResult] = useState<string | null>(null);
 
   const t = TEXT[lang as keyof typeof TEXT];
   const isZh = lang === 'zh';
-  const themeClass = darkMode ? 'bg-slate-950 text-white' : 'bg-gray-50 text-slate-900';
-  const cardClass = darkMode 
-    ? 'bg-slate-900/60 border border-slate-700 backdrop-blur-md shadow-lg shadow-cyan-500/10' 
-    : 'bg-white/80 border border-gray-200 backdrop-blur-md shadow-xl shadow-blue-500/5';
 
   const menuItems = [
     { index: 0, label: isZh ? '首頁' : 'Home' },
@@ -886,24 +499,807 @@ export default function Home() {
     { index: 6, label: t.p6.title },
   ];
 
+  const toggleTheme = () => setDarkMode(!darkMode);
+  const toggleLang = () => setLang(l => l === 'zh' ? 'en' : 'zh');
   const nextPage = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setPage(p => p + 1);
   };
-
   const prevPage = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setPage(p => Math.max(0, p - 1));
   };
 
+  const themeClass = darkMode ? 'bg-slate-950 text-white' : 'bg-gray-50 text-slate-900';
+  const cardClass = darkMode 
+    ? 'bg-slate-900/60 border border-slate-700 backdrop-blur-md shadow-lg shadow-cyan-500/10' 
+    : 'bg-white/80 border border-gray-200 backdrop-blur-md shadow-xl shadow-blue-500/5';
+  const accentText = darkMode ? 'text-cyan-400' : 'text-blue-600';
+  const primaryBtn = `px-6 py-2 rounded-full font-bold transition-all duration-300 transform hover:scale-105 ${darkMode ? 'bg-gradient-to-r from-cyan-500 to-blue-500 text-white hover:shadow-cyan-500/50 shadow-lg' : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:shadow-blue-500/30 shadow-lg'}`;
+  
+  // --- PAGE COMPONENTS ---
+
+  const Page1_Landing = () => {
+    const [localName, setLocalName] = useState(userName);
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[80vh] text-center p-6 relative overflow-hidden">
+        <div className={`absolute top-20 left-10 w-64 h-64 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob ${darkMode ? 'bg-purple-500' : 'bg-blue-300'}`}></div>
+        <div className={`absolute top-40 right-10 w-64 h-64 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000 ${darkMode ? 'bg-cyan-500' : 'bg-pink-300'}`}></div>
+
+        <h1 className="text-6xl md:text-8xl font-black mb-4 tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 animate-fade-in-up">
+          ASUS Portal
+        </h1>
+        <p className={`text-xl md:text-2xl mb-12 ${darkMode ? 'text-gray-400' : 'text-gray-600'} animate-fade-in-up delay-100`}>
+          {t.p1.subtitle}
+        </p>
+
+        <div className="w-full max-w-md space-y-6 animate-fade-in-up delay-200 z-10">
+          <div className="relative group">
+            <input 
+              type="text" 
+              value={localName}
+              onChange={(e) => setLocalName(e.target.value)}
+              placeholder={t.p1.placeholder}
+              className={`w-full p-4 text-center text-lg rounded-2xl outline-none transition-all duration-300 border-2 ${darkMode ? 'bg-slate-800/50 border-slate-700 focus:border-cyan-400 text-white placeholder-slate-500' : 'bg-white border-gray-200 focus:border-blue-500 text-gray-800'}`}
+            />
+            <div className={`absolute inset-0 -z-10 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-2xl blur opacity-0 group-hover:opacity-20 transition duration-500`}></div>
+          </div>
+          
+          <button 
+            onClick={() => {
+              if (localName.trim()) {
+                setUserName(localName);
+                nextPage();
+              } else {
+                alert(isZh ? "請輸入姓名" : "Please enter your name");
+              }
+            }}
+            className={`${primaryBtn} w-full text-lg flex items-center justify-center gap-2`}
+          >
+            {t.p1.btn} <ArrowRight size={20} />
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  const Page2_About = () => {
+    const [player, setPlayer] = useState(null);
+    const [currentTime, setCurrentTime] = useState(0);
+    const [apiLoaded, setApiLoaded] = useState(false);
+    const transcriptRef = useRef<HTMLDivElement>(null);
+    const videoId = "6Kf0C5FjTOk"; 
+
+    useEffect(() => {
+      if (document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+        if ((window as any).YT && (window as any).YT.Player) {
+          setApiLoaded(true);
+        } else {
+          (window as any).onYouTubeIframeAPIReady = () => setApiLoaded(true);
+        }
+        return;
+      }
+
+      const tag = document.createElement('script');
+      tag.src = "https://www.youtube.com/iframe_api";
+      const firstScriptTag = document.getElementsByTagName('script')[0];
+      firstScriptTag.parentNode?.insertBefore(tag, firstScriptTag);
+      
+      (window as any).onYouTubeIframeAPIReady = () => {
+        setApiLoaded(true);
+      };
+    }, []);
+
+    useEffect(() => {
+      const container = document.getElementById('youtube-player');
+      if (apiLoaded && !player && container) {
+        try {
+          const newPlayer = new (window as any).YT.Player('youtube-player', {
+            height: '100%',
+            width: '100%',
+            videoId: videoId,
+            playerVars: {
+              'playsinline': 1,
+              'controls': 1
+            },
+            events: {
+              'onError': (e: any) => console.error("YouTube Player Error:", e)
+            }
+          });
+          setPlayer(newPlayer);
+        } catch (error) {
+          console.error("Error initializing YouTube player:", error);
+        }
+      }
+    }, [apiLoaded, player]);
+
+    useEffect(() => {
+      const interval = setInterval(() => {
+        if (player && (player as any).getCurrentTime && typeof (player as any).getCurrentTime === 'function') {
+          try {
+            const time = (player as any).getCurrentTime();
+            setCurrentTime(time);
+          } catch (e) {}
+        }
+      }, 500); 
+
+      return () => clearInterval(interval);
+    }, [player]);
+
+    useEffect(() => {
+      if (!transcriptRef.current) return;
+      
+      const activeIndex = TRANSCRIPT_DATA.findIndex(
+        item => currentTime >= item.start && currentTime < item.end
+      );
+
+      if (activeIndex !== -1 && transcriptRef.current) {
+        const activeElement = transcriptRef.current.children[activeIndex] as HTMLElement;
+        if (activeElement) {
+          activeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }, [currentTime]);
+
+    const handleJumpToTime = (time: number) => {
+      if (player && (player as any).seekTo) {
+        (player as any).seekTo(time, true);
+        (player as any).playVideo();
+      }
+    };
+
+    return (
+      <div className="flex flex-col gap-6 pb-20">
+        <h2 className="text-4xl font-bold mb-4 flex items-center gap-3">
+          <span className="w-2 h-12 bg-cyan-500 rounded-full"></span>
+          {t.p2.title} <span className="text-sm font-normal opacity-50 ml-auto">User: {userName}</span>
+        </h2>
+
+        {/* Freshman Guide */}
+        <div className="w-full p-6 rounded-3xl bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 mb-4 relative overflow-hidden">
+           <div className="absolute top-0 right-0 p-4 opacity-10">
+             <GraduationCap size={100} />
+           </div>
+           <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-cyan-500">
+             <BookOpen size={20}/> {t.p2.freshman_guide.title}
+           </h3>
+           <div className="flex flex-col md:flex-row gap-4 justify-between items-center text-sm">
+              <div className="flex-1 text-center p-3 rounded-xl bg-white/5 border border-white/10 w-full">
+                <div className="font-bold text-lg mb-1">{t.p2.freshman_guide.step1.title}</div>
+                <div className="opacity-70 whitespace-pre-wrap">{t.p2.freshman_guide.step1.desc}</div>
+              </div>
+              <ArrowRight className="hidden md:block opacity-30" />
+              <div className="flex-1 text-center p-3 rounded-xl bg-white/5 border border-white/10 w-full">
+                <div className="font-bold text-lg mb-1">{t.p2.freshman_guide.step2.title}</div>
+                <div className="opacity-70 whitespace-pre-wrap">{t.p2.freshman_guide.step2.desc}</div>
+              </div>
+              <ArrowRight className="hidden md:block opacity-30" />
+              <div className="flex-1 text-center p-3 rounded-xl bg-white/5 border border-white/10 w-full">
+                <div className="font-bold text-lg mb-1">{t.p2.freshman_guide.step3.title}</div>
+                <div className="opacity-70 whitespace-pre-wrap">{t.p2.freshman_guide.step3.desc}</div>
+              </div>
+              <ArrowRight className="hidden md:block opacity-30" />
+              <div className="flex-1 text-center p-3 rounded-xl bg-white/5 border border-white/10 w-full">
+                <div className="font-bold text-lg mb-1">{t.p2.freshman_guide.step4.title}</div>
+                <div className="opacity-70 whitespace-pre-wrap">{t.p2.freshman_guide.step4.desc}</div>
+              </div>
+           </div>
+        </div>
+
+        {/* Video & Transcript */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:h-[500px]">
+          
+          <div className={`relative rounded-3xl overflow-hidden group h-[300px] md:h-full bg-black flex flex-col ${cardClass} border-none`}>
+             <div id="youtube-player" className="w-full h-full"></div>
+          </div>
+
+          <div className={`rounded-3xl p-6 flex flex-col h-[300px] md:h-full ${cardClass} relative overflow-hidden`}>
+            <div className="flex justify-between items-center mb-4 border-b pb-2 border-gray-500/20">
+              <h3 className="text-xl font-bold">{t.p2.transcript_title}</h3>
+              <div className="flex items-center gap-2 text-xs opacity-50">
+                 {t.p2.transcript_desc}
+              </div>
+            </div>
+            
+            <div ref={transcriptRef} className="flex-1 overflow-y-auto custom-scrollbar pr-2 scroll-smooth">
+              {TRANSCRIPT_DATA.map((item, index) => {
+                const isActive = currentTime >= item.start && currentTime < item.end;
+                return (
+                  <div 
+                    key={index}
+                    onClick={() => handleJumpToTime(item.start)}
+                    className={`p-4 rounded-xl mb-3 cursor-pointer transition-all duration-300 group
+                      ${isActive 
+                        ? (darkMode ? 'bg-cyan-500/20 border-l-4 border-cyan-500' : 'bg-blue-100 border-l-4 border-blue-500') 
+                        : 'opacity-50 hover:opacity-80 hover:bg-gray-500/5'}
+                    `}
+                  >
+                    <div className="flex justify-between items-center mb-1">
+                      <div className="flex items-center gap-2">
+                        <span className={`text-xs font-bold px-2 py-0.5 rounded bg-slate-500/20 ${isActive ? (darkMode ? 'text-white' : 'text-slate-900') : ''}`}>
+                          {item.speaker}
+                        </span>
+                        <span className={`text-xs font-mono font-bold ${isActive ? 'text-cyan-500' : 'opacity-50'}`}>
+                          {Math.floor(item.start/60)}:{(item.start%60).toString().padStart(2,'0')}
+                        </span>
+                      </div>
+                      {isActive && <div className="text-xs font-bold text-cyan-500 px-2 py-0.5 rounded bg-cyan-500/10">Active</div>}
+                    </div>
+                    <p className={`text-sm mb-2 font-bold leading-relaxed ${isActive ? (darkMode ? 'text-white' : 'text-slate-900') : ''}`}>{isZh ? item.zh : item.en}</p>
+                    <p className="text-xs italic opacity-70 leading-relaxed group-hover:opacity-100">{isZh ? item.en : item.zh}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+          {[
+            { icon: <Zap className="text-yellow-400" />, title: t.p2.f1, desc: t.p2.f1_desc },
+            { icon: <Users className="text-cyan-400" />, title: t.p2.f2, desc: t.p2.f2_desc },
+            { icon: <Globe className="text-green-400" />, title: t.p2.f3, desc: t.p2.f3_desc },
+          ].map((f, i) => (
+            <div key={i} className={`p-6 rounded-2xl flex flex-col gap-2 hover:-translate-y-1 transition-transform duration-300 ${cardClass}`}>
+              <div className="p-3 bg-slate-500/10 rounded-xl w-fit">{f.icon}</div>
+              <h4 className="text-lg font-bold">{f.title}</h4>
+              <p className="opacity-60 text-sm">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
+  const Page2_5_Terms = () => {
+    const [flippedCards, setFlippedCards] = useState<{ [key: number]: boolean }>({});
+
+    const toggleCard = (index: number) => {
+      setFlippedCards(prev => ({ ...prev, [index]: !prev[index] }));
+    };
+
+    return (
+      <div className="flex flex-col gap-6 pb-20">
+        <h2 className="text-4xl font-bold mb-4 flex items-center gap-3">
+          <span className="w-2 h-12 bg-cyan-500 rounded-full"></span>
+          {t.pTerms.title} <span className="text-sm font-normal opacity-50 ml-auto">{t.pTerms.subtitle}</span>
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {FLASHCARDS_DATA.map((card, idx) => (
+            <div 
+              key={idx} 
+              className="relative h-64 perspective-1000 group cursor-pointer"
+              onClick={() => toggleCard(idx)}
+            >
+              <div className={`w-full h-full transition-all duration-500 preserve-3d absolute ${flippedCards[idx] ? 'rotate-y-180' : ''}`}>
+                
+                {/* Front */}
+                <div className={`absolute inset-0 backface-hidden rounded-3xl p-8 flex flex-col justify-center items-center text-center shadow-lg border-2 hover:border-cyan-500/50 transition-colors
+                  ${cardClass}
+                `}>
+                  <div className="absolute top-4 right-4 opacity-50">
+                    <HelpCircle size={20} />
+                  </div>
+                  <div className="text-xs font-bold uppercase tracking-widest opacity-50 mb-4 bg-slate-500/10 px-3 py-1 rounded-full">
+                    {card.category}
+                  </div>
+                  <h3 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-blue-500">
+                    {card.term}
+                  </h3>
+                  <p className="mt-8 text-xs opacity-40 animate-bounce">{t.pTerms.hint}</p>
+                </div>
+
+                {/* Back */}
+                <div className={`absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-8 flex flex-col justify-center items-center text-center shadow-lg border-2 border-cyan-500
+                  ${darkMode ? 'bg-slate-800' : 'bg-white'}
+                `}>
+                  <p className="text-lg font-medium leading-relaxed">
+                    {isZh ? card.def_zh : card.def_en}
+                  </p>
+                </div>
+
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
+  const Page3_Jobs = () => {
+    const [selectedRole1, setSelectedRole1] = useState(ROLES.SA11425);
+    const [selectedRole2, setSelectedRole2] = useState(ROLES.SA10023);
+
+    const roleOptions = Object.keys(ROLES).map(key => ({
+      value: key,
+      label: isZh ? JOB_DATA[key as keyof typeof JOB_DATA].title_zh : JOB_DATA[key as keyof typeof JOB_DATA].title_en
+    }));
+
+    const renderComparisonRow = (label: string, dataKey: string, isList = false) => {
+      const data1 = JOB_DATA[selectedRole1 as keyof typeof JOB_DATA];
+      const data2 = JOB_DATA[selectedRole2 as keyof typeof JOB_DATA];
+      
+      const val1 = isZh ? (data1 as any)[dataKey + '_zh'] : (data1 as any)[dataKey + '_en'];
+      const val2 = isZh ? (data2 as any)[dataKey + '_zh'] : (data2 as any)[dataKey + '_en'];
+
+      return (
+        <div className="grid grid-cols-3 gap-4 py-6 border-b border-gray-500/20 last:border-0">
+          <div className="col-span-3 md:col-span-1 font-bold opacity-60 flex items-center">{label}</div>
+          <div className="col-span-3 md:col-span-1">
+             {isList ? (
+               <ul className="space-y-1 list-disc list-inside text-sm">
+                 {(val1 as string[]).map((item: string, i: number) => <li key={i}>{item}</li>)}
+               </ul>
+             ) : (
+               <div className="text-lg font-medium">{val1}</div>
+             )}
+          </div>
+          <div className="col-span-3 md:col-span-1">
+             {isList ? (
+               <ul className="space-y-1 list-disc list-inside text-sm">
+                 {(val2 as string[]).map((item: string, i: number) => <li key={i}>{item}</li>)}
+               </ul>
+             ) : (
+               <div className="text-lg font-medium">{val2}</div>
+             )}
+          </div>
+        </div>
+      );
+    };
+
+    return (
+      <div className="flex flex-col min-h-full pb-20">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl md:text-4xl font-bold">{t.p3.title}</h2>
+          <p className={`mt-2 ${accentText}`}>{t.p3.subtitle}</p>
+        </div>
+
+        {/* Sticky Header for Selections */}
+        <div className={`sticky top-20 z-40 p-4 rounded-2xl mb-8 shadow-xl backdrop-blur-md border ${darkMode ? 'bg-slate-900/80 border-slate-700' : 'bg-white/80 border-gray-200'}`}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-4xl mx-auto">
+            
+            <div className="relative group">
+              <label className="text-xs font-bold uppercase tracking-widest opacity-50 mb-2 block">{t.p3.select_1}</label>
+              <div className="relative">
+                <select 
+                  value={selectedRole1}
+                  onChange={(e) => setSelectedRole1(e.target.value)}
+                  className={`w-full p-3 pl-4 pr-10 rounded-xl appearance-none outline-none cursor-pointer font-bold text-lg transition-all
+                    ${darkMode ? 'bg-slate-800 hover:bg-slate-700 text-white' : 'bg-gray-100 hover:bg-gray-200 text-slate-900'}
+                  `}
+                >
+                  {roleOptions.map(opt => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
+                </select>
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 opacity-50 pointer-events-none" />
+              </div>
+            </div>
+
+            <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-cyan-500 items-center justify-center font-black text-white italic shadow-lg z-10">
+              VS
+            </div>
+
+            <div className="relative group">
+              <label className="text-xs font-bold uppercase tracking-widest opacity-50 mb-2 block">{t.p3.select_2}</label>
+              <div className="relative">
+                <select 
+                  value={selectedRole2}
+                  onChange={(e) => setSelectedRole2(e.target.value)}
+                  className={`w-full p-3 pl-4 pr-10 rounded-xl appearance-none outline-none cursor-pointer font-bold text-lg transition-all
+                    ${darkMode ? 'bg-slate-800 hover:bg-slate-700 text-white' : 'bg-gray-100 hover:bg-gray-200 text-slate-900'}
+                  `}
+                >
+                  {roleOptions.map(opt => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
+                </select>
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 opacity-50 pointer-events-none" />
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        {/* Visual Comparison Area */}
+        <div className="max-w-5xl mx-auto w-full px-4 animate-fade-in-up">
+          
+          <div className="grid grid-cols-2 gap-8 mb-12 text-center">
+             <div className="flex flex-col items-center gap-4">
+                <div className={`p-6 rounded-[2rem] bg-gradient-to-br ${JOB_DATA[selectedRole1 as keyof typeof JOB_DATA].color} shadow-2xl transform hover:scale-105 transition-transform duration-500`}>
+                  {JOB_DATA[selectedRole1 as keyof typeof JOB_DATA].icon}
+                </div>
+                <div className="mt-2 text-sm opacity-60 font-mono">{JOB_DATA[selectedRole1 as keyof typeof JOB_DATA].code}</div>
+             </div>
+             <div className="flex flex-col items-center gap-4">
+                <div className={`p-6 rounded-[2rem] bg-gradient-to-br ${JOB_DATA[selectedRole2 as keyof typeof JOB_DATA].color} shadow-2xl transform hover:scale-105 transition-transform duration-500`}>
+                  {JOB_DATA[selectedRole2 as keyof typeof JOB_DATA].icon}
+                </div>
+                <div className="mt-2 text-sm opacity-60 font-mono">{JOB_DATA[selectedRole2 as keyof typeof JOB_DATA].code}</div>
+             </div>
+          </div>
+
+          <div className={`rounded-3xl p-8 ${cardClass}`}>
+            {renderComparisonRow(t.p3.headers.focus, 'focus')}
+            {renderComparisonRow(t.p3.headers.salary, 'salary')}
+            {renderComparisonRow(t.p3.headers.resp, 'resp', true)}
+            {renderComparisonRow(t.p3.headers.skill, 'skill', true)}
+            {renderComparisonRow(t.p3.headers.edu, 'edu')}
+            {renderComparisonRow(t.p3.headers.trait, 'trait')}
+          </div>
+
+        </div>
+      </div>
+    );
+  };
+
+  const Page4_Team = () => {
+    return (
+      <div className="flex flex-col pb-20">
+        <h2 className="text-4xl font-bold mb-8 text-center">{t.p4.title}</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {TEAM_MEMBERS.map((member, idx) => (
+            <div key={idx} className={`relative group overflow-hidden rounded-3xl h-80 ${cardClass}`}>
+              <div className={`absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 ${member.color}`}></div>
+              <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-gray-500/10 to-transparent"></div>
+              <div className="flex flex-col items-center justify-center h-full p-6 text-center z-10 relative">
+                <div className={`w-24 h-24 rounded-full mb-4 border-4 border-white/10 shadow-xl overflow-hidden bg-gradient-to-tr ${member.color} flex items-center justify-center text-3xl font-bold text-white`}>
+                  {member.name.charAt(0)}
+                </div>
+                <h3 className="text-xl font-bold">{member.name}</h3>
+                <p className={`text-sm font-semibold mb-2 ${accentText}`}>{isZh ? member.role_zh : member.role_en}</p>
+                <p className="text-sm opacity-60 leading-relaxed">
+                  {isZh ? member.desc_zh : member.desc_en}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
+  const Page5_Quiz = () => {
+    const handleAnswer = (roleScore: string) => {
+      const newScores = { ...quizScores, [roleScore]: quizScores[roleScore as keyof typeof quizScores] + 1 };
+      setQuizScores(newScores);
+      if (quizStep < QUIZ_QUESTIONS.length - 1) {
+        setQuizStep(prev => prev + 1);
+      } else {
+        const winner = Object.keys(newScores).reduce((a, b) => newScores[a as keyof typeof newScores] > newScores[b as keyof typeof newScores] ? a : b);
+        setQuizResult(winner);
+      }
+    };
+
+    const resetQuiz = () => {
+      setQuizStep(0);
+      setQuizScores({ [ROLES.SA11425]: 0, [ROLES.SA10023]: 0, [ROLES.SA10125]: 0, [ROLES.AD11903]: 0 });
+      setQuizResult(null);
+    };
+
+    if (quizResult) {
+      const resultData = JOB_DATA[quizResult as keyof typeof JOB_DATA];
+      return (
+        <div className="flex flex-col items-center justify-center min-h-[80vh] text-center animate-fade-in-up pb-20">
+           <div className={`relative p-10 rounded-[3rem] ${cardClass} max-w-lg w-full overflow-visible`}>
+              <div className="absolute -top-12 left-1/2 -translate-x-1/2 filter drop-shadow-xl">
+                {resultData.chibi}
+              </div>
+              <h3 className="text-xl font-bold mt-16 text-slate-400 tracking-widest uppercase">{t.p5.result_desc}</h3>
+              <h2 className={`text-4xl md:text-5xl font-black my-4 bg-clip-text text-transparent bg-gradient-to-r ${resultData.color}`}>
+                {isZh ? resultData.title_zh : resultData.title_en}
+              </h2>
+              <p className="text-sm opacity-60 mb-8">{resultData.code} - {isZh ? resultData.category_zh : resultData.category_en}</p>
+              <div className="flex gap-4 justify-center mt-4">
+                <button onClick={resetQuiz} className="px-6 py-2 rounded-full border border-slate-500/50 hover:bg-slate-500/10 transition">
+                  {t.p5.restart}
+                </button>
+                <button onClick={nextPage} className={primaryBtn}>
+                  {t.p5.next_step}
+                </button>
+              </div>
+           </div>
+        </div>
+      );
+    }
+
+    const currentQ = QUIZ_QUESTIONS[quizStep];
+
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[80vh] pb-20 relative">
+        <button 
+          onClick={() => setShowTermDecoder(true)}
+          className="absolute top-0 right-0 md:right-10 flex items-center gap-2 text-xs font-bold px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-500 hover:bg-yellow-500 hover:text-white transition-all animate-pulse"
+        >
+          <BookOpen size={14} /> {t.p5.cheat_sheet}
+        </button>
+
+        <div className={`w-full max-w-2xl p-8 rounded-3xl ${cardClass} relative`}>
+          <div className="absolute top-0 left-0 w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-t-3xl overflow-hidden">
+            <div 
+              className="h-full bg-gradient-to-r from-cyan-400 to-blue-600 transition-all duration-500"
+              style={{ width: `${((quizStep + 1) / QUIZ_QUESTIONS.length) * 100}%` }}
+            ></div>
+          </div>
+
+          <div className="mt-4 mb-8">
+            <span className={`text-sm font-bold tracking-widest uppercase ${accentText}`}>
+              {t.p5.question} {quizStep + 1} / {QUIZ_QUESTIONS.length}
+            </span>
+            <h3 className="text-2xl md:text-3xl font-bold mt-2 leading-tight">
+              {isZh ? currentQ.q_zh : currentQ.q_en}
+            </h3>
+          </div>
+
+          <div className="space-y-3">
+            {currentQ.options.map((opt, idx) => (
+              <button
+                key={idx}
+                onClick={() => handleAnswer(opt.score)}
+                className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-200 flex items-center gap-3 group
+                  ${darkMode 
+                    ? 'border-slate-700 hover:border-cyan-400 hover:bg-slate-700/50' 
+                    : 'border-gray-200 hover:border-blue-400 hover:bg-blue-50'}
+                `}
+              >
+                <div className={`w-8 h-8 rounded-full border-2 flex items-center justify-center text-sm font-bold transition-colors
+                  ${darkMode ? 'border-slate-600 group-hover:border-cyan-400 group-hover:bg-cyan-400 group-hover:text-black' : 'border-gray-300 group-hover:border-blue-500 group-hover:bg-blue-500 group-hover:text-white'}
+                `}>
+                  {String.fromCharCode(65 + idx)}
+                </div>
+                <span className="text-lg">{isZh ? opt.text_zh : opt.text_en}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const Page6_Join = () => {
+    const [gameActive, setGameActive] = useState<number | null>(null);
+    const [formSent, setFormSent] = useState(false);
+    const [userAnswers, setUserAnswers] = useState<{ [key: number]: number }>({}); 
+    // AI Coach States
+    const [aiFeedback, setAiFeedback] = useState<{ [key: number]: string }>({});
+    const [loadingAi, setLoadingAi] = useState<number | null>(null);
+
+    const handleAnswerClick = async (qIdx: number, optIdx: number) => {
+      if (userAnswers[qIdx] !== undefined) return;
+      
+      setUserAnswers(prev => ({ ...prev, [qIdx]: optIdx }));
+      
+      // Call AI Coach
+      setLoadingAi(qIdx);
+      const question = isZh ? INTERVIEW_QA[qIdx].q_zh : INTERVIEW_QA[qIdx].q_en;
+      const answer = isZh ? INTERVIEW_QA[qIdx].a_zh[optIdx] : INTERVIEW_QA[qIdx].a_en[optIdx];
+      const isCorrect = optIdx === INTERVIEW_QA[qIdx].correct;
+      
+      const feedback = await callGeminiCoach(question, answer, isCorrect);
+      setAiFeedback(prev => ({ ...prev, [qIdx]: feedback }));
+      setLoadingAi(null);
+    };
+
+    const correctCount = Object.keys(userAnswers).filter(qIdx => {
+      return userAnswers[parseInt(qIdx)] === INTERVIEW_QA[parseInt(qIdx)].correct;
+    }).length;
+    const progress = (Object.keys(userAnswers).length / INTERVIEW_QA.length) * 100;
+
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pb-32">
+        <div className="flex flex-col gap-6">
+          <div className={`p-8 rounded-3xl ${cardClass} flex-1`}>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-3 bg-cyan-500/20 rounded-xl text-cyan-400">
+                <Brain size={24} />
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold">{t.p6.game_title}</h3>
+                <p className="text-sm opacity-60">{t.p6.game_desc}</p>
+              </div>
+              <div className="ml-auto flex flex-col items-end">
+                <span className="text-sm font-bold opacity-60">Score</span>
+                <span className={`text-2xl font-black ${correctCount === INTERVIEW_QA.length ? 'text-green-500' : accentText}`}>
+                  {correctCount * 20} / 100
+                </span>
+              </div>
+            </div>
+
+            <div className="w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full mb-6 overflow-hidden">
+               <div className="h-full bg-cyan-500 transition-all duration-500" style={{ width: `${progress}%` }}></div>
+            </div>
+
+            <div className="space-y-4">
+              {INTERVIEW_QA.map((q, idx) => {
+                const isAnswered = userAnswers[idx] !== undefined;
+                const isCorrect = isAnswered && userAnswers[idx] === q.correct;
+                const isOpen = gameActive === idx;
+
+                return (
+                  <div key={idx} className={`border rounded-2xl overflow-hidden transition-all ${darkMode ? 'border-slate-600' : 'border-gray-300'} ${isAnswered ? (isCorrect ? 'border-green-500/50' : 'border-red-500/50') : ''}`}>
+                     <button 
+                      onClick={() => setGameActive(isOpen ? null : idx)}
+                      className="w-full p-4 text-left flex justify-between items-start gap-4 hover:bg-slate-500/5"
+                     >
+                       <div className="flex items-start gap-3">
+                          <div className={`mt-1 min-w-[24px] h-6 rounded-full flex items-center justify-center text-xs font-bold text-white
+                            ${isAnswered ? (isCorrect ? 'bg-green-500' : 'bg-red-500') : 'bg-slate-400'}
+                          `}>
+                            {idx + 1}
+                          </div>
+                          <span className={`font-bold ${isAnswered && !isCorrect ? 'opacity-50' : ''}`}>
+                             {isZh ? q.q_zh : q.q_en}
+                          </span>
+                       </div>
+                       {isOpen ? <ChevronUp size={20} className="opacity-50 shrink-0" /> : <ChevronDown size={20} className="opacity-50 shrink-0" />}
+                     </button>
+                     
+                     {isOpen && (
+                       <div className="p-4 pt-0 space-y-2 bg-slate-500/5 border-t border-slate-500/10">
+                          <div className="mt-2 grid gap-2">
+                          {(isZh ? q.a_zh : q.a_en).map((ans, aIdx) => {
+                             let btnClass = `w-full text-left p-3 rounded-xl text-sm transition-all border-2 `;
+                             const isSelected = userAnswers[idx] === aIdx;
+                             const isThisCorrect = q.correct === aIdx;
+
+                             if (!isAnswered) {
+                               btnClass += darkMode 
+                                ? 'border-transparent bg-slate-700/50 hover:bg-cyan-500/20 hover:border-cyan-500/50' 
+                                : 'border-transparent bg-white hover:bg-blue-50 hover:border-blue-200';
+                             } else {
+                               if (isThisCorrect) {
+                                 btnClass += 'bg-green-500/20 border-green-500 text-green-700 dark:text-green-300 font-bold';
+                               } else if (isSelected && !isThisCorrect) {
+                                 btnClass += 'bg-red-500/20 border-red-500 text-red-700 dark:text-red-300';
+                               } else {
+                                 btnClass += 'opacity-40 grayscale border-transparent';
+                               }
+                             }
+
+                             return (
+                               <button 
+                                 key={aIdx} 
+                                 onClick={() => handleAnswerClick(idx, aIdx)}
+                                 disabled={isAnswered}
+                                 className={btnClass}
+                               >
+                                 <div className="flex justify-between items-center">
+                                   <span>{String.fromCharCode(65 + aIdx)}. {ans}</span>
+                                   {isAnswered && isThisCorrect && <Check size={16} className="text-green-500" />}
+                                   {isAnswered && isSelected && !isThisCorrect && <X size={16} className="text-red-500" />}
+                                 </div>
+                               </button>
+                             );
+                          })}
+                          </div>
+                          
+                          {/* AI Coach Feedback Section */}
+                          {isAnswered && (
+                            <div className="mt-4 p-4 rounded-xl bg-gradient-to-r from-purple-500/10 to-blue-500/10 border border-purple-500/20 animate-fade-in-up">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Sparkles size={16} className="text-purple-500" />
+                                <span className="font-bold text-sm text-purple-500">{t.p6.ai_coach}</span>
+                              </div>
+                              {loadingAi === idx ? (
+                                <div className="flex items-center gap-2 text-xs opacity-60">
+                                  <RefreshCw size={12} className="animate-spin" />
+                                  {t.p6.ai_analyzing}
+                                </div>
+                              ) : (
+                                <div className="text-sm leading-relaxed whitespace-pre-wrap opacity-80">
+                                  {aiFeedback[idx]}
+                                </div>
+                              )}
+                            </div>
+                          )}
+
+                          {isAnswered && !isCorrect && (
+                            <div className="mt-2 text-xs text-red-500 flex items-center gap-1 animate-pulse">
+                              <AlertCircle size={12} />
+                              {isZh ? "可惜！正確答案是 " : "Oops! Correct answer is "} 
+                              {String.fromCharCode(65 + q.correct)}
+                            </div>
+                          )}
+                       </div>
+                     )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <div className={`p-8 rounded-3xl ${cardClass} flex flex-col justify-center`}>
+          {!formSent ? (
+            <>
+              <h3 className="text-2xl font-bold mb-6">{t.p6.form_title}</h3>
+              <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setFormSent(true); }}>
+                <div>
+                  <label className="block text-sm font-bold mb-2 opacity-70">{t.p6.name}</label>
+                  <input type="text" defaultValue={userName} className="w-full p-3 rounded-xl bg-slate-500/10 border border-transparent focus:border-cyan-500 outline-none" required />
+                </div>
+                <div>
+                  <label className="block text-sm font-bold mb-2 opacity-70">{t.p6.email}</label>
+                  <input type="email" className="w-full p-3 rounded-xl bg-slate-500/10 border border-transparent focus:border-cyan-500 outline-none" required />
+                </div>
+                <div>
+                  <label className="block text-sm font-bold mb-2 opacity-70">{t.p6.msg}</label>
+                  <textarea rows={4} className="w-full p-3 rounded-xl bg-slate-500/10 border border-transparent focus:border-cyan-500 outline-none" placeholder={quizResult ? `Applying for: ${quizResult}` : ''}></textarea>
+                </div>
+                <button type="submit" className={`${primaryBtn} w-full flex justify-center items-center gap-2 mt-4`}>
+                  {t.p6.submit} <Send size={18} />
+                </button>
+              </form>
+            </>
+          ) : (
+            <div className="flex flex-col items-center justify-center text-center h-full animate-fade-in-up">
+              <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center text-white mb-6">
+                <Check size={40} />
+              </div>
+              <h3 className="text-2xl font-bold mb-2">{isZh ? "收到！" : "Received!"}</h3>
+              <p className="opacity-60">{t.p6.success}</p>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
+
   return (
-    <div className={`${themeClass} min-h-screen flex flex-col transition-colors duration-300`}>
-      <nav className={`fixed top-0 left-0 w-full z-50 backdrop-blur-md border-b ${darkMode ? 'bg-slate-950/80 border-slate-800' : 'bg-gray-50/80 border-gray-200'}`}>
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+    <div className={`w-full min-h-screen font-sans transition-colors duration-500 overflow-x-hidden flex flex-col ${themeClass}`}>
+      {/* ... styles ... */}
+      <style>{`
+        @keyframes blob {
+          0% { transform: translate(0px, 0px) scale(1); }
+          33% { transform: translate(30px, -50px) scale(1.1); }
+          66% { transform: translate(-20px, 20px) scale(0.9); }
+          100% { transform: translate(0px, 0px) scale(1); }
+        }
+        @keyframes fade-in-up {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-blob { animation: blob 7s infinite; }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animate-fade-in-up { animation: fade-in-up 0.6s ease-out forwards; }
+        .animate-spin-slow { animation: spin 8s linear infinite; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.5); border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .perspective-1000 { perspective: 1000px; }
+        .preserve-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+      `}</style>
+
+      {/* --- Term Decoder Modal --- */}
+      {showTermDecoder && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowTermDecoder(false)}></div>
+          <div className={`relative w-full max-w-lg rounded-3xl p-6 shadow-2xl animate-fade-in-up ${darkMode ? 'bg-slate-900 border border-slate-700' : 'bg-white'}`}>
+             <button onClick={() => setShowTermDecoder(false)} className="absolute top-4 right-4 p-2 rounded-full hover:bg-gray-500/10"><X size={20}/></button>
+             <h3 className="text-2xl font-bold mb-4 flex items-center gap-2 text-yellow-500"><BookOpen/> {isZh ? '術語白話文 (Decoder)' : 'Term Decoder'}</h3>
+             <div className="space-y-4 max-h-[60vh] overflow-y-auto custom-scrollbar pr-2">
+               {TERMS.map((term, i) => (
+                 <div key={i} className="p-4 rounded-xl bg-slate-500/10">
+                   <div className="font-bold text-lg mb-1">{term.term}</div>
+                   <div className="opacity-80 text-sm">{isZh ? term.desc_zh : term.desc_en}</div>
+                 </div>
+               ))}
+             </div>
+          </div>
+        </div>
+      )}
+
+      {/* --- Navbar --- */}
+      <nav className={`fixed top-0 left-0 w-full p-4 flex justify-between items-center z-50 backdrop-blur-md border-b ${darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white/80 border-gray-200'}`}>
+        
+        <div className="flex items-center gap-4">
           <div className="relative">
-            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 rounded-full hover:bg-gray-500/10 transition-colors">
-              <Menu size={24} />
+            <button 
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className={`p-2 rounded-xl transition-all duration-300 hover:bg-slate-500/10 active:scale-95 ${isMenuOpen ? 'bg-slate-500/20 text-cyan-500' : ''}`}
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
+
             {isMenuOpen && (
               <>
                 <div className="fixed inset-0 z-[-1]" onClick={() => setIsMenuOpen(false)}></div>
@@ -938,42 +1334,41 @@ export default function Home() {
               </>
             )}
           </div>
+
           <div className="flex items-center gap-2 font-black text-xl tracking-tighter cursor-pointer" onClick={() => setPage(0)}>
             <div className="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-lg flex items-center justify-center text-white">A</div>
             <span className="hidden md:inline">ASUS Portal</span>
             <span className="md:hidden">ASUS</span>
           </div>
+        </div>
         
-          <div className="flex items-center gap-3">
-            {page > 0 && (
-              <div className="hidden md:flex gap-1 mr-4">
-                {[1,2,3,4,5,6].map(i => (
-                  <div key={i} className={`w-2 h-2 rounded-full transition-all ${page === i ? 'bg-cyan-500 w-6' : 'bg-gray-400/50'}`}></div>
-                ))}
-              </div>
-            )}
-            <button onClick={() => setLang(l => l === 'zh' ? 'en' : 'zh')} className="p-2 rounded-full hover:bg-gray-500/10 transition-colors">
-              <span className="font-bold text-xs">{lang === 'zh' ? 'EN' : '中'}</span>
-            </button>
-            <button onClick={() => setDarkMode(!darkMode)} className="p-2 rounded-full hover:bg-gray-500/10 transition-colors">
-              {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-          </div>
+        <div className="flex items-center gap-3">
+           {page > 0 && (
+             <div className="hidden md:flex gap-1 mr-4">
+               {[1,2,3,4,5,6].map(i => (
+                 <div key={i} className={`w-2 h-2 rounded-full transition-all ${page === i ? 'bg-cyan-500 w-6' : 'bg-gray-400/50'}`}></div>
+               ))}
+             </div>
+           )}
+           <button onClick={toggleLang} className="p-2 rounded-full hover:bg-gray-500/10 transition-colors">
+             <span className="font-bold text-xs">{lang === 'zh' ? 'EN' : '中'}</span>
+           </button>
+           <button onClick={toggleTheme} className="p-2 rounded-full hover:bg-gray-500/10 transition-colors">
+             {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+           </button>
         </div>
       </nav>
-
       <main className="flex-1 w-full max-w-7xl mx-auto pt-20 px-4 md:px-8 relative z-0">
         <div className="w-full relative">
-          {page === 0 && <Page1_Landing darkMode={darkMode} t={t} isZh={isZh} userName={userName} setUserName={setUserName} nextPage={nextPage} />}
-          {page === 1 && <Page2_About darkMode={darkMode} t={t} isZh={isZh} cardClass={cardClass} />}
-          {page === 2 && <Page2_5_Terms darkMode={darkMode} t={t} isZh={isZh} cardClass={cardClass} />}
-          {page === 3 && <Page3_Jobs darkMode={darkMode} t={t} isZh={isZh} cardClass={cardClass} />}
-          {page === 4 && <Page4_Team darkMode={darkMode} t={t} isZh={isZh} cardClass={cardClass} />}
-          {page === 5 && <Page5_Quiz darkMode={darkMode} t={t} isZh={isZh} cardClass={cardClass} quizStep={quizStep} setQuizStep={setQuizStep} quizScores={quizScores} setQuizScores={setQuizScores} quizResult={quizResult} setQuizResult={setQuizResult} />}
-          {page === 6 && <Page6_Join darkMode={darkMode} t={t} isZh={isZh} cardClass={cardClass} />}
+          {page === 0 && <Page1_Landing />}
+          {page === 1 && <Page2_About />}
+          {page === 2 && <Page2_5_Terms />}
+          {page === 3 && <Page3_Jobs />}
+          {page === 4 && <Page4_Team />}
+          {page === 5 && <Page5_Quiz />}
+          {page === 6 && <Page6_Join />}
         </div>
       </main>
-
       {page > 0 && (
         <div className={`fixed bottom-0 left-0 w-full p-4 backdrop-blur-md border-t z-50 flex justify-between items-center ${darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white/80 border-gray-200'}`}>
           <button 
